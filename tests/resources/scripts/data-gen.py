@@ -52,7 +52,7 @@ class DataGenerator:
             instance += 1
             record = {
                 'instance': instance,
-                'timestamp': datetime.datetime.utcnow().isoformat(),
+                'timestamp': datetime.datetime.now().isoformat(),
                 'payload': ''
             }
 
@@ -64,7 +64,7 @@ class DataGenerator:
                 payload_size = self.size - len(json_record)
 
             payload = ''.join(
-                choice(ascii_uppercase) for i in range(payload_size)  # nosec B311
+                choice(ascii_uppercase) for _ in range(payload_size)  # nosec B311
             )
             record['payload'] = payload
             print(f'{instance}:{json.dumps(record)}')
