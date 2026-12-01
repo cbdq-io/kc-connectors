@@ -5,6 +5,21 @@
 
 ### Build
 
+* Bump at.yawk.lz4:lz4-java from 1.14.1 to 1.15.0. [dependabot[bot]]
+
+  Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.14.1 to 1.15.0.
+  - [Release notes](https://github.com/yawkat/lz4-java/releases)
+  - [Changelog](https://github.com/yawkat/lz4-java/blob/main/CHANGES.md)
+  - [Commits](https://github.com/yawkat/lz4-java/compare/v1.14.1...v1.15.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: at.yawk.lz4:lz4-java
+    dependency-version: 1.15.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
 * Bump org.mockito:mockito-junit-jupiter. [dependabot[bot]]
 
   Bumps [org.mockito:mockito-junit-jupiter](https://github.com/mockito/mockito) from 5.24.0 to 5.25.0.
