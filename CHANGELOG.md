@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+### Fix
+
+* Correct GitHub workflows to tighten security. [Ben Dalling]
+
 ### Build
 
 * Bump at.yawk.lz4:lz4-java from 1.14.1 to 1.15.0. [dependabot[bot]]
