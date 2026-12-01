@@ -5,6 +5,21 @@
 
 ### Build
 
+* Bump github/codeql-action/upload-sarif. [dependabot[bot]]
+
+  Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
+  - [Release notes](https://github.com/github/codeql-action/releases)
+  - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
+
+  ---
+  updated-dependencies:
+  - dependency-name: github/codeql-action/upload-sarif
+    dependency-version: 4.39.5
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
 * Bump at.yawk.lz4:lz4-java from 1.11.4 to 1.14.1. [dependabot[bot]]
 
   Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.11.4 to 1.14.1.
