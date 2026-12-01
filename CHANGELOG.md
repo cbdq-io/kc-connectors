@@ -5,6 +5,20 @@
 
 ### Build
 
+* Bump org.mockito:mockito-junit-jupiter. [dependabot[bot]]
+
+  Bumps [org.mockito:mockito-junit-jupiter](https://github.com/mockito/mockito) from 5.24.0 to 5.25.0.
+  - [Release notes](https://github.com/mockito/mockito/releases)
+  - [Commits](https://github.com/mockito/mockito/compare/v5.24.0...v5.25.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: org.mockito:mockito-junit-jupiter
+    dependency-version: 5.25.0
+    dependency-type: direct:development
+    update-type: version-update:semver-minor
+  ...
+
 * Bump github/codeql-action/upload-sarif. [dependabot[bot]]
 
   Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
