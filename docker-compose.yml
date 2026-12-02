@@ -5,8 +5,6 @@ services:
     build: .
     container_name: connect
     depends_on:
-      emulators:
-        condition: service_completed_successfully
       kafka:
         condition: service_healthy
     environment:
