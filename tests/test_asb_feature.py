@@ -180,6 +180,9 @@ def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
 
             time.sleep(1)
 
+    if now >= failure_time:
+        raise TimeoutError
+
     assert actual_message_count == expected_message_count
 
 
