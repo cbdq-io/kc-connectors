@@ -30,20 +30,6 @@ services:
       - 8083:8083
       - 8000:8000
 
-  emulators:
-    build: "./tests/resources/is_sbus_emulator_alive"
-    command:
-      - "-c"
-      - "Endpoint=sb://sbemulatorns;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
-      - "-f"
-      - "/usr/local/etc/Config.json"
-    container_name: emulators
-    depends_on:
-      sbemulatorns:
-        condition: service_started
-    volumes:
-      - "./tests/resources/sbus-landing-config.json:/usr/local/etc/Config.json"
-
   kafka:
     container_name: kafka
     environment:
