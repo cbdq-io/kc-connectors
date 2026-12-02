@@ -1,1 +1,5 @@
+azure-servicebus
+confluent-kafka
+ruff
+testinfra-bdd
 yamllint
