@@ -24,7 +24,7 @@ import time
 import types
 
 import requests
-from prometheus_client import start_http_server, Counter
+from prometheus_client import Counter, start_http_server
 
 logging.basicConfig(
     format=os.environ.get(
@@ -86,7 +86,7 @@ class SidecarMode:
                     is_connection_broken = False
 
                 sleep_time = 60
-            except Exception as ex:
+            except requests.exceptions.RequestException as ex:
                 logger.error(ex)
                 sleep_time = 5
                 is_connection_broken = True
@@ -210,7 +210,7 @@ class ConnectorInitialiser:
         self.initialise_connectors()
         self.status = 0
 
-    def endpoint(self, endpoint: str = None) -> str:
+    def endpoint(self, endpoint: str | None = None) -> str:
         """
         Get or set the endpoint for Kafka Connect.
 
@@ -277,7 +277,7 @@ class ConnectorInitialiser:
         )
         self.endpoint(endpoint)
 
-        for key in self.environ.keys():
+        for key in self.environ:
             if key.startswith('CONNECTOR_') and len(key.split('_')) > 2:
                 self.parse_environment_variable(key)
 
@@ -314,7 +314,7 @@ class ConnectorInitialiser:
 
                 if code and code >= 200 and code <= 299:
                     is_ready = True
-            except (requests.exceptions.ConnectTimeout, Exception):
+            except requests.exceptions.RequestException:
                 logger.warning(f'Waiting for "{self.endpoint()}" to return a 2XX code.')
 
         logger.info(f'The Kafka Connect endpoint ("{self.endpoint()}") is ready.')

@@ -5,8 +5,6 @@ services:
     build: .
     container_name: connect
     depends_on:
-      emulators:
-        condition: service_completed_successfully
       kafka:
         condition: service_healthy
     environment:
@@ -29,20 +27,6 @@ services:
     ports:
       - 8083:8083
       - 8000:8000
-
-  emulators:
-    build: "./tests/resources/is_sbus_emulator_alive"
-    command:
-      - "-c"
-      - "Endpoint=sb://sbemulatorns;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
-      - "-f"
-      - "/usr/local/etc/Config.json"
-    container_name: emulators
-    depends_on:
-      sbemulatorns:
-        condition: service_started
-    volumes:
-      - "./tests/resources/sbus-landing-config.json:/usr/local/etc/Config.json"
 
   kafka:
     container_name: kafka
@@ -124,8 +108,10 @@ services:
       SQL_SERVER: sqledge
       MSSQL_SA_PASSWORD: "Secret123"
       ACCEPT_EULA: "Y"
+      SQL_WAIT_INTERVAL: 0
     image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
     ports:
+      - "5300:5300"
       - "5672:5672"
       - "8080:8080"
     volumes:
