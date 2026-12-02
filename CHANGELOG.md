@@ -5,6 +5,8 @@
 
 ### Fix
 
+* Update data flow tests. [Ben Dalling]
+
 * Correct GitHub workflows to tighten security. [Ben Dalling]
 
 ### Build
