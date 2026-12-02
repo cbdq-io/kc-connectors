@@ -191,7 +191,7 @@ def _(kafka_config: dict):
     producer = Producer(config)
     producer.produce('vault.api.v1.audit_logs.audit_log.created', 'Hello, world!')
 
-    for i in range(1000 + 1):
+    for i in range(1000):
         producer.produce(
             'vault.api.v1.audit_logs.audit_log.created',
             f'This is message {i}.',
