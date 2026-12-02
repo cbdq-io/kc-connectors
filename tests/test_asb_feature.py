@@ -171,8 +171,9 @@ def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
         ) as receiver,
     ):
         while True:
-            messages = receiver.receive_messages(expected_message_count, max_wait_time=1.0)
+            messages = receiver.receive_messages(600, max_wait_time=1.0)
             actual_message_count += len(messages)
+            logger.info(f'Received {len(messages)} messages.')
             now = datetime.datetime.now()
 
             if actual_message_count == expected_message_count or now >= failure_time:
