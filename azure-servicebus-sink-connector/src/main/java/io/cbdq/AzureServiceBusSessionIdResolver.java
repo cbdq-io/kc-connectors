@@ -18,18 +18,18 @@ public class AzureServiceBusSessionIdResolver {
         this.sessionCount = sessionCount;
     }
 
-    public String resolve(SinkRecord record) {
+    public String resolve(SinkRecord sinkRecord) {
         return switch (strategy) {
             case AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_NONE ->
                 null;
 
             case AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_PARTITION_KEY ->
-                record.kafkaPartition() == null
+                sinkRecord.kafkaPartition() == null
                     ? null
-                    : record.kafkaPartition().toString();
+                    : sinkRecord.kafkaPartition().toString();
 
             case AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_KEY_HASH ->
-                resolveKeyHash(record);
+                resolveKeyHash(sinkRecord);
 
             default -> throw new IllegalArgumentException(
                 "Unsupported session strategy: " + strategy
@@ -37,29 +37,29 @@ public class AzureServiceBusSessionIdResolver {
         };
     }
 
-    private String resolveKeyHash(SinkRecord record) {
-        if (record.key() == null) {
-            if (record.kafkaPartition() == null) {
+    private String resolveKeyHash(SinkRecord sinkRecord) {
+        if (sinkRecord.key() == null) {
+            if (sinkRecord.kafkaPartition() == null) {
                 throw new AzureServiceBusSinkException(
                     "Cannot determine session ID: both Kafka key and partition are null"
                 );
             }
 
             return Integer.toString(
-                Math.floorMod(record.kafkaPartition(), sessionCount)
+                Math.floorMod(sinkRecord.kafkaPartition(), sessionCount)
             );
         }
 
         byte[] keyBytes;
 
-        if (record.key() instanceof byte[] bytes) {
+        if (sinkRecord.key() instanceof byte[] bytes) {
             keyBytes = bytes;
-        } else if (record.key() instanceof String string) {
+        } else if (sinkRecord.key() instanceof String string) {
             keyBytes = string.getBytes(StandardCharsets.UTF_8);
         } else {
             throw new AzureServiceBusSinkException(
                 "Unsupported Kafka record key type for key_hash: "
-                    + record.key().getClass().getName()
+                    + sinkRecord.key().getClass().getName()
             );
         }
 

@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AzureServiceBusSessionIdResolverTest {
 
-    private SinkRecord record(int partition, Object key) {
+    private SinkRecord createRecord(int partition, Object key) {
         return new SinkRecord(
             "test-topic",
             partition,
@@ -29,7 +29,7 @@ class AzureServiceBusSessionIdResolverTest {
             null
         );
 
-        assertNull(resolver.resolve(record(3, "test-key")));
+        assertNull(resolver.resolve(createRecord(3, "test-key")));
     }
 
     @Test
@@ -39,7 +39,7 @@ class AzureServiceBusSessionIdResolverTest {
             null
         );
 
-        assertEquals("3", resolver.resolve(record(3, "test-key")));
+        assertEquals("3", resolver.resolve(createRecord(3, "test-key")));
     }
 
     @Test
@@ -54,7 +54,7 @@ class AzureServiceBusSessionIdResolverTest {
 
         assertEquals(
             Integer.toString(expected),
-            resolver.resolve(record(0, "test-key"))
+            resolver.resolve(createRecord(0, "test-key"))
         );
     }
 
@@ -66,8 +66,8 @@ class AzureServiceBusSessionIdResolverTest {
         );
 
         assertEquals(
-            resolver.resolve(record(0, "customer-123")),
-            resolver.resolve(record(7, "customer-123"))
+            resolver.resolve(createRecord(0, "customer-123")),
+            resolver.resolve(createRecord(7, "customer-123"))
         );
     }
 
@@ -79,9 +79,9 @@ class AzureServiceBusSessionIdResolverTest {
         );
 
         assertEquals(
-            resolver.resolve(record(0, "customer-123")),
+            resolver.resolve(createRecord(0, "customer-123")),
             resolver.resolve(
-                record(0, "customer-123".getBytes(StandardCharsets.UTF_8))
+                createRecord(0, "customer-123".getBytes(StandardCharsets.UTF_8))
             )
         );
     }
@@ -93,8 +93,8 @@ class AzureServiceBusSessionIdResolverTest {
             16
         );
 
-        assertEquals("3", resolver.resolve(record(3, null)));
-        assertEquals("3", resolver.resolve(record(19, null)));
+        assertEquals("3", resolver.resolve(createRecord(3, null)));
+        assertEquals("3", resolver.resolve(createRecord(19, null)));
     }
 
     @Test
@@ -105,7 +105,7 @@ class AzureServiceBusSessionIdResolverTest {
         );
 
         for (int i = 0; i < 1000; i++) {
-            String sessionId = resolver.resolve(record(0, "key-" + i));
+            String sessionId = resolver.resolve(createRecord(0, "key-" + i));
             int value = Integer.parseInt(sessionId);
 
             assertTrue(value >= 0);
@@ -122,7 +122,7 @@ class AzureServiceBusSessionIdResolverTest {
 
         assertThrows(
             AzureServiceBusSinkException.class,
-            () -> resolver.resolve(record(0, 123))
+            () -> resolver.resolve(createRecord(0, 123))
         );
     }
 }
