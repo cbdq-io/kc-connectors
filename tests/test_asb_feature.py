@@ -188,9 +188,17 @@ def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
             time.sleep(1)
 
     if now >= failure_time:
-        raise TimeoutError
+        raise TimeoutError(
+            f'Received {actual_message_count:,} of '
+            f'{expected_message_count:,} messages within {timeout} seconds.'
+        )
 
-    assert actual_message_count == expected_message_count
+    assert actual_message_count == expected_message_count, (
+        f'Expected {expected_message_count:,} messages, '
+        f'but received {actual_message_count:,} '
+        f'within {timeout} seconds.'
+    )
+
     return highest_session_id
 
 
