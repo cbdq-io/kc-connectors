@@ -11,4 +11,4 @@ Feature: Azure Service Bus Sink Connector
         When the Kafka Connect container is started
         And the KC Init container is started
         Then expect to receive 1001 messages within 60 seconds
-        And the highest session Id to be 3
+        And the highest session Id to be 7
