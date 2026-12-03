@@ -156,12 +156,13 @@ def _():
     return kafka_config
 
 
-@then(parsers.parse('expect to receive {expected_message_count:d} messages within {timeout:d} seconds'))
+@then(parsers.parse('expect to receive {expected_message_count:d} messages within {timeout:d} seconds'), target_fixture='highest_session_id')
 def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
     """expect to receive 1001 messages within 60 seconds."""
     actual_message_count = 0
     now = datetime.datetime.now()
     failure_time = now + datetime.timedelta(seconds=timeout)
+    highest_session_id = 0
 
     with (
         ServiceBusClient.from_connection_string(sbns_connection_string) as client,
@@ -172,7 +173,12 @@ def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
     ):
         while True:
             messages = receiver.receive_messages(600, max_wait_time=1.0)
-            actual_message_count += len(messages)
+
+            for message in messages:
+                actual_message_count += 1
+                session_id = int(message.session_id)
+                highest_session_id = max(highest_session_id, session_id)
+
             logger.info(f'Received {len(messages)} messages.')
             now = datetime.datetime.now()
 
@@ -185,6 +191,7 @@ def _(expected_message_count: int, timeout: int, sbns_connection_string: str):
         raise TimeoutError
 
     assert actual_message_count == expected_message_count
+    return highest_session_id
 
 
 @then('load the Kafka messages')
@@ -203,3 +210,9 @@ def _(kafka_config: dict):
         )
 
     producer.flush()
+
+
+@then(parsers.parse('the highest session Id to be {expected_highest_session_id:d}'))
+def _(expected_highest_session_id: int, highest_session_id: int):
+    """the highest session Id to be 10."""
+    assert highest_session_id == expected_highest_session_id

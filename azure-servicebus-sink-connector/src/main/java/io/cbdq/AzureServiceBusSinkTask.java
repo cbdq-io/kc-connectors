@@ -20,7 +20,7 @@ public class AzureServiceBusSinkTask extends SinkTask {
     private TopicRenameFormat renamer;
     /* package-private */ Map<String, ServiceBusSenderClient> serviceBusSenders;
     private PrometheusMetrics metrics;
-    /* package-private */ boolean setKafkaPartitionAsSessionId;
+    /* package-private */ String sessionStrategy = AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_NONE;
 
     /* package-private */ ServiceBusMessage createMessageFromEnvelope(SinkRecord envelope) {
         byte[] body;
@@ -35,7 +35,8 @@ public class AzureServiceBusSinkTask extends SinkTask {
 
         ServiceBusMessage message = new ServiceBusMessage(body);
 
-        if (setKafkaPartitionAsSessionId && envelope.kafkaPartition() != null) {
+        if (AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_PARTITION_KEY.equals(sessionStrategy)
+                && envelope.kafkaPartition() != null) {
             message.setSessionId(envelope.kafkaPartition().toString());
         }
 
@@ -97,7 +98,7 @@ public class AzureServiceBusSinkTask extends SinkTask {
         log.info("Starting task in version {} of the connector.", VersionUtil.getVersion());
         AzureServiceBusSinkConnectorConfig config = new AzureServiceBusSinkConnectorConfig(props);
         renamer = new TopicRenameFormat(config.getString(AzureServiceBusSinkConnectorConfig.TOPIC_RENAME_FORMAT_CONFIG));
-        setKafkaPartitionAsSessionId = config.getBoolean(AzureServiceBusSinkConnectorConfig.SET_KAFKA_PARTITION_AS_SESSION_ID_CONFIG);
+        sessionStrategy = config.getSessionStrategy();
         String connectionString = config.getPassword(AzureServiceBusSinkConnectorConfig.CONNECTION_STRING_CONFIG).value();
         AmqpRetryOptions retryOptions = new AmqpRetryOptions()
             .setMaxRetries(config.getInt(AzureServiceBusSinkConnectorConfig.RETRY_MAX_ATTEMPTS_CONFIG))
