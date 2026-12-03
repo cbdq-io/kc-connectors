@@ -2,6 +2,7 @@ package io.cbdq;
 
 import org.apache.kafka.common.config.AbstractConfig;
 import org.apache.kafka.common.config.ConfigDef;
+import org.apache.kafka.common.config.ConfigException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,6 +38,10 @@ public class AzureServiceBusSinkConnectorConfig extends AbstractConfig {
     private static final String AZURE_SERVICEBUS_SESSION_STRATEGY_DOC = "Strategy used to determine the Azure Service Bus SessionId.";
     public static final String SESSION_STRATEGY_NONE = "none";
     public static final String SESSION_STRATEGY_PARTITION_KEY = "partition_key";
+    public static final String SESSION_STRATEGY_KEY_HASH = "key_hash";
+    public static final String AZURE_SERVICEBUS_SESSION_COUNT_CONFIG =
+        "azure.servicebus.session.count";
+    private static final String AZURE_SERVICEBUS_SESSION_COUNT_DOC = "Number of downstream sessions when using the key_hash strategy.";
 
     private static final Logger log = LoggerFactory.getLogger(AzureServiceBusSinkConnectorConfig.class);
 
@@ -55,14 +60,50 @@ public class AzureServiceBusSinkConnectorConfig extends AbstractConfig {
             SESSION_STRATEGY_NONE,
             ConfigDef.ValidString.in(
                 SESSION_STRATEGY_NONE,
-                SESSION_STRATEGY_PARTITION_KEY
+                SESSION_STRATEGY_PARTITION_KEY,
+                SESSION_STRATEGY_KEY_HASH
             ),
             ConfigDef.Importance.MEDIUM,
             AZURE_SERVICEBUS_SESSION_STRATEGY_DOC
+        )
+        .define(
+            AZURE_SERVICEBUS_SESSION_COUNT_CONFIG,
+            ConfigDef.Type.INT,
+            null,
+            ConfigDef.Importance.MEDIUM,
+            AZURE_SERVICEBUS_SESSION_COUNT_DOC
         );
 
     public AzureServiceBusSinkConnectorConfig(Map<String, String> parsedConfig) {
         super(CONFIG_DEF, parsedConfig);
+
+        boolean legacyConfigured = originals().containsKey(
+            SET_KAFKA_PARTITION_AS_SESSION_ID_CONFIG
+        );
+        boolean strategyConfigured = originals().containsKey(
+            AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG
+        );
+
+        if (legacyConfigured && strategyConfigured) {
+            throw new ConfigException(
+                "Cannot configure both "
+                    + SET_KAFKA_PARTITION_AS_SESSION_ID_CONFIG
+                    + " and "
+                    + AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG
+            );
+        }
+
+        if (SESSION_STRATEGY_KEY_HASH.equals(getSessionStrategy())) {
+            Integer sessionCount = getInt(AZURE_SERVICEBUS_SESSION_COUNT_CONFIG);
+
+            if (sessionCount == null || sessionCount <= 0) {
+                throw new ConfigException(
+                    AZURE_SERVICEBUS_SESSION_COUNT_CONFIG,
+                    sessionCount,
+                    "Must be a positive integer when using key_hash"
+                );
+            }
+        }
 
         if (originals().containsKey(SET_KAFKA_PARTITION_AS_SESSION_ID_CONFIG)) {
             log.warn(
