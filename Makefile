@@ -30,7 +30,6 @@ tag:
 test:
 	docker compose run --rm mvn test
 	docker compose up -d kafka sbemulatorns --wait
-	docker compose up -d connect --wait
 	pytest -v
 
 trivy:
