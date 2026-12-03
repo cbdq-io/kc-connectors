@@ -36,6 +36,33 @@ def topic_exists(admin: AdminClient, topic: str) -> bool:
     return False
 
 
+def wait_for_endpoint(endpoint: str, timeout: int = 60) -> None:
+    """
+    Wait for an endpoint to return a 2XX status.
+
+    Raises
+    ------
+
+    """
+    now = datetime.datetime.now()
+    timeout_time = now + datetime.timedelta(seconds=timeout)
+
+    while True:
+        now = datetime.datetime.now()
+
+        if now >= timeout_time:
+            raise TimeoutError(f'Timed out ({timeout}s) waiting for <{endpoint}> to become ready.')
+
+        try:
+            r = requests.get(endpoint, timeout=1)
+            code = r.status_code
+
+            if code and code >= 200 and code <= 299:
+                break
+        except (requests.exceptions.ConnectTimeout):
+            logger.warning(f'Waiting for "{endpoint}" to return a 2XX code.')
+            time.sleep(5)
+
 @given('the Service Bus Emulator namespace', target_fixture='sbns_connection_string')
 def _():
     """the Service Bus Emulator namespace."""
@@ -54,6 +81,7 @@ def _():
     host = testinfra.get_host('local://')
     cmd = host.run('docker compose up -d kccinit --wait')
     assert cmd.rc == 0
+    wait_for_endpoint('http://localhost:8083/connectors/AzureServiceBusSink/status')
 
 
 @when('the Kafka Connect container is started')
@@ -64,27 +92,11 @@ def _():
     assert cmd.rc == 0
 
 
-@when('the Service Buse Emulator namespace is ready')
+@when('the Service Bus Emulator namespace is ready')
 def _():
     """the Service Buse Emulator namespace is ready."""
-    attempt = 0
     endpoint = 'http://localhost:5300/health'
-    ready = False
-
-    while not ready:
-        if attempt >= 12:
-            raise TimeoutError
-
-        try:
-            r = requests.get(endpoint, timeout=10)
-            code = r.status_code
-
-            if code and code >= 200 and code <= 299:
-                ready = True
-        except (requests.exceptions.ConnectTimeout):
-            attempt += 1
-            logger.warning(f'Waiting for "{endpoint}" to return a 2XX code.')
-            time.sleep(5)
+    wait_for_endpoint(endpoint)
 
 
 @then('create the Kafka topics', target_fixture='kafka_config')

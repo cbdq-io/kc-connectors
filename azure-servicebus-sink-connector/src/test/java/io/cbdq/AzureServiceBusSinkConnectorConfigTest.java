@@ -45,7 +45,7 @@ class AzureServiceBusSinkConnectorConfigTest {
     @Test
     void keyHashRequiresSessionCount() {
         var props = properties();
-        props.put("azure.servicebus.session.strategy", "key_hash");
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG, AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_KEY_HASH);
 
         assertThrows(
             ConfigException.class,
@@ -56,8 +56,8 @@ class AzureServiceBusSinkConnectorConfigTest {
     @Test
     void keyHashRejectsZeroSessionCount() {
         var props = properties();
-        props.put("azure.servicebus.session.strategy", "key_hash");
-        props.put("azure.servicebus.session.count", "0");
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG, AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_KEY_HASH);
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_COUNT_CONFIG, "0");
 
         assertThrows(
             ConfigException.class,
@@ -68,8 +68,8 @@ class AzureServiceBusSinkConnectorConfigTest {
     @Test
     void keyHashAcceptsPositiveSessionCount() {
         var props = properties();
-        props.put("azure.servicebus.session.strategy", "key_hash");
-        props.put("azure.servicebus.session.count", "16");
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG, AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_KEY_HASH);
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_COUNT_CONFIG, "16");
 
         var config = new AzureServiceBusSinkConnectorConfig(props);
 
@@ -90,8 +90,8 @@ class AzureServiceBusSinkConnectorConfigTest {
     void rejectsLegacyAndNewStrategyTogether() {
         var props = properties();
         props.put("set.kafka.partition.as.session.id", "true");
-        props.put("azure.servicebus.session.strategy", "key_hash");
-        props.put("azure.servicebus.session.count", "16");
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_STRATEGY_CONFIG, AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_KEY_HASH);
+        props.put(AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_COUNT_CONFIG, "16");
 
         assertThrows(
             ConfigException.class,

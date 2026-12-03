@@ -2,7 +2,7 @@ Feature: Azure Service Bus Sink Connector
 
     Scenario: Entry Requirements
         Given the Service Bus Emulator namespace
-        When the Service Buse Emulator namespace is ready
+        When the Service Bus Emulator namespace is ready
         Then create the Kafka topics
         And load the Kafka messages
 
