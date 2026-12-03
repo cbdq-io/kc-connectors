@@ -5,6 +5,10 @@
 
 ### Fix
 
+* Correct version number in startup logs. [Ben Dalling]
+
+* Migrate from set.kafka.partition.as.session.id to azure.servicebus.session.strategy. [Ben Dalling]
+
 * Update data flow tests. [Ben Dalling]
 
 * Correct GitHub workflows to tighten security. [Ben Dalling]
