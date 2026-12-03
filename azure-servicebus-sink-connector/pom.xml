@@ -18,6 +18,12 @@
 
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -48,12 +54,6 @@
                                     </excludes>
                                 </filter>
                             </filters>
-                            <transformers>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>src/main/resources/plugin.properties</resource>
-                                    <file>plugin.properties</file>
-                                </transformer>
-                            </transformers>
                         </configuration>
                     </execution>
                 </executions>
