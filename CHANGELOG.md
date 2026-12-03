@@ -3,6 +3,10 @@
 
 ## Unreleased
 
+### Features
+
+* Implement the key_hash session strategy. [Ben Dalling]
+
 ### Fix
 
 * Correct version number in startup logs. [Ben Dalling]
