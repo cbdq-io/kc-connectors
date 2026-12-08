@@ -19,6 +19,19 @@
 
 ### Build
 
+* Bump com.fasterxml.jackson.core:jackson-databind. [dependabot[bot]]
+
+  Bumps [com.fasterxml.jackson.core:jackson-databind](https://github.com/FasterXML/jackson-databind) from 2.21.9 to 2.23.0.
+  - [Commits](https://github.com/FasterXML/jackson-databind/compare/jackson-databind-2.21.9...jackson-databind-2.23.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.fasterxml.jackson.core:jackson-databind
+    dependency-version: 2.23.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
 * Bump at.yawk.lz4:lz4-java from 1.14.1 to 1.15.0. [dependabot[bot]]
 
   Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.14.1 to 1.15.0.
