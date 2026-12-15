@@ -3,7 +3,7 @@
 {
 	"name": "Docker in Docker",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
 
 	"features": {
 		"ghcr.io/devcontainers/features/docker-in-docker:4": {
@@ -22,7 +22,7 @@
 			"groovyVersion": "latest"
 		},
 		"ghcr.io/devcontainers/features/python:1": {
-			"version": "3.9"
+			"version": "3.14"
 		}
 	},
 

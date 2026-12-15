@@ -3,6 +3,239 @@
 
 ## Unreleased
 
+### Features
+
+* Implement the key_hash session strategy. [Ben Dalling]
+
+### Fix
+
+* Correct version number in startup logs. [Ben Dalling]
+
+* Migrate from set.kafka.partition.as.session.id to azure.servicebus.session.strategy. [Ben Dalling]
+
+* Update data flow tests. [Ben Dalling]
+
+* Correct GitHub workflows to tighten security. [Ben Dalling]
+
+### Build
+
+* Bump at.yawk.lz4:lz4-java from 1.15.0 to 1.16.0. [dependabot[bot]]
+
+  Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.15.0 to 1.16.0.
+  - [Release notes](https://github.com/yawkat/lz4-java/releases)
+  - [Changelog](https://github.com/yawkat/lz4-java/blob/main/CHANGES.md)
+  - [Commits](https://github.com/yawkat/lz4-java/compare/v1.15.0...v1.16.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: at.yawk.lz4:lz4-java
+    dependency-version: 1.16.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
+* Bump org.apache.maven.plugins:maven-surefire-plugin. [dependabot[bot]]
+
+  Bumps [org.apache.maven.plugins:maven-surefire-plugin](https://github.com/apache/maven-surefire) from 3.6.1 to 3.7.0.
+  - [Release notes](https://github.com/apache/maven-surefire/releases)
+  - [Commits](https://github.com/apache/maven-surefire/compare/surefire-3.6.1...surefire-3.7.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: org.apache.maven.plugins:maven-surefire-plugin
+    dependency-version: 3.7.0
+    dependency-type: direct:development
+    update-type: version-update:semver-minor
+  ...
+
+* Bump github/codeql-action/upload-sarif. [dependabot[bot]]
+
+  Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.5 to 4.39.6.
+  - [Release notes](https://github.com/github/codeql-action/releases)
+  - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)
+
+  ---
+  updated-dependencies:
+  - dependency-name: github/codeql-action/upload-sarif
+    dependency-version: 4.39.6
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+* Bump ghcr.io/devcontainers/features/docker-in-docker. [dependabot[bot]]
+
+  Bumps ghcr.io/devcontainers/features/docker-in-docker from 4.1.3 to 4.1.4.
+
+  ---
+  updated-dependencies:
+  - dependency-name: ghcr.io/devcontainers/features/docker-in-docker
+    dependency-version: 4.1.4
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+* Bump com.fasterxml.jackson.datatype:jackson-datatype-jdk8. [dependabot[bot]]
+
+  Bumps com.fasterxml.jackson.datatype:jackson-datatype-jdk8 from 2.21.9 to 2.23.0.
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.fasterxml.jackson.datatype:jackson-datatype-jdk8
+    dependency-version: 2.23.0
+    dependency-type: direct:development
+    update-type: version-update:semver-minor
+  ...
+
+* Bump com.fasterxml.jackson.core:jackson-databind. [dependabot[bot]]
+
+  Bumps [com.fasterxml.jackson.core:jackson-databind](https://github.com/FasterXML/jackson-databind) from 2.21.9 to 2.23.0.
+  - [Commits](https://github.com/FasterXML/jackson-databind/compare/jackson-databind-2.21.9...jackson-databind-2.23.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.fasterxml.jackson.core:jackson-databind
+    dependency-version: 2.23.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
+* Bump at.yawk.lz4:lz4-java from 1.14.1 to 1.15.0. [dependabot[bot]]
+
+  Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.14.1 to 1.15.0.
+  - [Release notes](https://github.com/yawkat/lz4-java/releases)
+  - [Changelog](https://github.com/yawkat/lz4-java/blob/main/CHANGES.md)
+  - [Commits](https://github.com/yawkat/lz4-java/compare/v1.14.1...v1.15.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: at.yawk.lz4:lz4-java
+    dependency-version: 1.15.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
+* Bump org.mockito:mockito-junit-jupiter. [dependabot[bot]]
+
+  Bumps [org.mockito:mockito-junit-jupiter](https://github.com/mockito/mockito) from 5.24.0 to 5.25.0.
+  - [Release notes](https://github.com/mockito/mockito/releases)
+  - [Commits](https://github.com/mockito/mockito/compare/v5.24.0...v5.25.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: org.mockito:mockito-junit-jupiter
+    dependency-version: 5.25.0
+    dependency-type: direct:development
+    update-type: version-update:semver-minor
+  ...
+
+* Bump github/codeql-action/upload-sarif. [dependabot[bot]]
+
+  Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.4 to 4.39.5.
+  - [Release notes](https://github.com/github/codeql-action/releases)
+  - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
+
+  ---
+  updated-dependencies:
+  - dependency-name: github/codeql-action/upload-sarif
+    dependency-version: 4.39.5
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+* Bump at.yawk.lz4:lz4-java from 1.11.4 to 1.14.1. [dependabot[bot]]
+
+  Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.11.4 to 1.14.1.
+  - [Release notes](https://github.com/yawkat/lz4-java/releases)
+  - [Changelog](https://github.com/yawkat/lz4-java/blob/main/CHANGES.md)
+  - [Commits](https://github.com/yawkat/lz4-java/compare/v1.11.4...v1.14.1)
+
+  ---
+  updated-dependencies:
+  - dependency-name: at.yawk.lz4:lz4-java
+    dependency-version: 1.14.1
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
+* Bump cucumber.version from 8.0.4 to 8.1.0. [dependabot[bot]]
+
+  Bumps `cucumber.version` from 8.0.4 to 8.1.0.
+
+  Updates `io.cucumber:cucumber-bom` from 8.0.4 to 8.1.0
+  - [Release notes](https://github.com/cucumber/cucumber-jvm/releases)
+  - [Changelog](https://github.com/cucumber/cucumber-jvm/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/cucumber/cucumber-jvm/compare/v8.0.4...v8.1.0)
+
+  Updates `io.cucumber:cucumber-java` from 8.0.4 to 8.1.0
+  - [Release notes](https://github.com/cucumber/cucumber-jvm/releases)
+  - [Changelog](https://github.com/cucumber/cucumber-jvm/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/cucumber/cucumber-jvm/compare/v8.0.4...v8.1.0)
+
+  Updates `io.cucumber:cucumber-core` from 8.0.4 to 8.1.0
+  - [Release notes](https://github.com/cucumber/cucumber-jvm/releases)
+  - [Changelog](https://github.com/cucumber/cucumber-jvm/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/cucumber/cucumber-jvm/compare/v8.0.4...v8.1.0)
+
+  Updates `io.cucumber:cucumber-junit-platform-engine` from 8.0.4 to 8.1.0
+  - [Release notes](https://github.com/cucumber/cucumber-jvm/releases)
+  - [Changelog](https://github.com/cucumber/cucumber-jvm/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/cucumber/cucumber-jvm/compare/v8.0.4...v8.1.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: io.cucumber:cucumber-bom
+    dependency-version: 8.1.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  - dependency-name: io.cucumber:cucumber-java
+    dependency-version: 8.1.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  - dependency-name: io.cucumber:cucumber-core
+    dependency-version: 8.1.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  - dependency-name: io.cucumber:cucumber-junit-platform-engine
+    dependency-version: 8.1.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
+* Bump cbdq-io/gitflow-action from 1.1.1 to 1.1.2. [dependabot[bot]]
+
+  Bumps [cbdq-io/gitflow-action](https://github.com/cbdq-io/gitflow-action) from 1.1.1 to 1.1.2.
+  - [Release notes](https://github.com/cbdq-io/gitflow-action/releases)
+  - [Changelog](https://github.com/cbdq-io/gitflow-action/blob/develop/CHANGELOG.md)
+  - [Commits](https://github.com/cbdq-io/gitflow-action/compare/e6fa3ba04787e367cb196ed0ba72fae5e98f1e70...7e21d7dbea57f3e79ed0f47d7bcf78617fd066fa)
+
+  ---
+  updated-dependencies:
+  - dependency-name: cbdq-io/gitflow-action
+    dependency-version: 1.1.2
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+* Bump github/codeql-action/upload-sarif. [dependabot[bot]]
+
+  Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.4.
+  - [Release notes](https://github.com/github/codeql-action/releases)
+  - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...1bd86f2fdb4b86187fa4059f16f31a3202acc9ea)
+
+  ---
+  updated-dependencies:
+  - dependency-name: github/codeql-action/upload-sarif
+    dependency-version: 4.39.4
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+
+## 1.0.16 (2026-11-21)
+
 ### Fix
 
 * Java4Shell (CVE-2026-114938) [Ben Dalling]

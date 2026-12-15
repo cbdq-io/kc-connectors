@@ -38,6 +38,14 @@ jobs:
       - name: Test
         run: make test
 
+      - name: Container diagnostics
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --timestamps connect kccinit
+          docker compose logs --no-color --timestamps sbemulatorns
+          curl -fsS 'http://localhost:8083/connectors?expand=status' | jq .
+
   Trivy:
     runs-on: ubuntu-latest
 

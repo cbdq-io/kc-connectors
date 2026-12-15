@@ -52,5 +52,4 @@ COPY --chown=1000:1000 \
 
 ENV CONNECT_PLUGIN_PATH=/usr/share/java/,/usr/share/confluent-hub-components/,/home/appuser/connectors/
 
-# hadolint ignore=DL3025
-HEALTHCHECK CMD curl --fail --silent localhost:8083/connectors || exit 1
+HEALTHCHECK CMD ["curl", "--fail", "--silent", "http://localhost:8083/connectors"]

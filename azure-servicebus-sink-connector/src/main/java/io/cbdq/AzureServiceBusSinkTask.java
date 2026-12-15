@@ -19,9 +19,12 @@ public class AzureServiceBusSinkTask extends SinkTask {
     private ServiceBusClientBuilder clientBuilder;
     private TopicRenameFormat renamer;
     /* package-private */ Map<String, ServiceBusSenderClient> serviceBusSenders;
-    private AzureServiceBusSinkConnectorConfig config;
     private PrometheusMetrics metrics;
-    /* package-private */ boolean setKafkaPartitionAsSessionId;
+    /* package-private */ AzureServiceBusSessionIdResolver sessionIdResolver =
+        new AzureServiceBusSessionIdResolver(
+            AzureServiceBusSinkConnectorConfig.SESSION_STRATEGY_NONE,
+            null
+        );
 
     /* package-private */ ServiceBusMessage createMessageFromEnvelope(SinkRecord envelope) {
         byte[] body;
@@ -35,9 +38,10 @@ public class AzureServiceBusSinkTask extends SinkTask {
         }
 
         ServiceBusMessage message = new ServiceBusMessage(body);
+        String sessionId = sessionIdResolver.resolve(envelope);
 
-        if (setKafkaPartitionAsSessionId && envelope.kafkaPartition() != null) {
-            message.setSessionId(envelope.kafkaPartition().toString());
+        if (sessionId != null) {
+            message.setSessionId(sessionId);
         }
 
         if (envelope.key() != null) {
@@ -96,9 +100,14 @@ public class AzureServiceBusSinkTask extends SinkTask {
     @Override
     public void start(Map<String, String> props) {
         log.info("Starting task in version {} of the connector.", VersionUtil.getVersion());
-        config = new AzureServiceBusSinkConnectorConfig(props);
+        AzureServiceBusSinkConnectorConfig config = new AzureServiceBusSinkConnectorConfig(props);
         renamer = new TopicRenameFormat(config.getString(AzureServiceBusSinkConnectorConfig.TOPIC_RENAME_FORMAT_CONFIG));
-        setKafkaPartitionAsSessionId = config.getBoolean(AzureServiceBusSinkConnectorConfig.SET_KAFKA_PARTITION_AS_SESSION_ID_CONFIG);
+        sessionIdResolver = new AzureServiceBusSessionIdResolver(
+            config.getSessionStrategy(),
+            config.getInt(
+                AzureServiceBusSinkConnectorConfig.AZURE_SERVICEBUS_SESSION_COUNT_CONFIG
+            )
+        );
         String connectionString = config.getPassword(AzureServiceBusSinkConnectorConfig.CONNECTION_STRING_CONFIG).value();
         AmqpRetryOptions retryOptions = new AmqpRetryOptions()
             .setMaxRetries(config.getInt(AzureServiceBusSinkConnectorConfig.RETRY_MAX_ATTEMPTS_CONFIG))
@@ -214,7 +223,7 @@ public class AzureServiceBusSinkTask extends SinkTask {
             }
         }
 
-        sender = sendBatchToTopic(sourceTopic, sender, currentBatch, currentMessages);
+        sendBatchToTopic(sourceTopic, sender, currentBatch, currentMessages);
     }
 
     @Override
