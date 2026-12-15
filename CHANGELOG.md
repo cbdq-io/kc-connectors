@@ -19,6 +19,21 @@
 
 ### Build
 
+* Bump at.yawk.lz4:lz4-java from 1.15.0 to 1.16.0. [dependabot[bot]]
+
+  Bumps [at.yawk.lz4:lz4-java](https://github.com/yawkat/lz4-java) from 1.15.0 to 1.16.0.
+  - [Release notes](https://github.com/yawkat/lz4-java/releases)
+  - [Changelog](https://github.com/yawkat/lz4-java/blob/main/CHANGES.md)
+  - [Commits](https://github.com/yawkat/lz4-java/compare/v1.15.0...v1.16.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: at.yawk.lz4:lz4-java
+    dependency-version: 1.16.0
+    dependency-type: direct:production
+    update-type: version-update:semver-minor
+  ...
+
 * Bump org.apache.maven.plugins:maven-surefire-plugin. [dependabot[bot]]
 
   Bumps [org.apache.maven.plugins:maven-surefire-plugin](https://github.com/apache/maven-surefire) from 3.6.1 to 3.7.0.
