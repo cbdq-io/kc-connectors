@@ -19,6 +19,20 @@
 
 ### Build
 
+* Bump org.apache.maven.plugins:maven-surefire-plugin. [dependabot[bot]]
+
+  Bumps [org.apache.maven.plugins:maven-surefire-plugin](https://github.com/apache/maven-surefire) from 3.6.1 to 3.7.0.
+  - [Release notes](https://github.com/apache/maven-surefire/releases)
+  - [Commits](https://github.com/apache/maven-surefire/compare/surefire-3.6.1...surefire-3.7.0)
+
+  ---
+  updated-dependencies:
+  - dependency-name: org.apache.maven.plugins:maven-surefire-plugin
+    dependency-version: 3.7.0
+    dependency-type: direct:development
+    update-type: version-update:semver-minor
+  ...
+
 * Bump github/codeql-action/upload-sarif. [dependabot[bot]]
 
   Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.5 to 4.39.6.
