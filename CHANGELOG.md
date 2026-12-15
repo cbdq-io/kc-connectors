@@ -19,6 +19,18 @@
 
 ### Build
 
+* Bump ghcr.io/devcontainers/features/docker-in-docker. [dependabot[bot]]
+
+  Bumps ghcr.io/devcontainers/features/docker-in-docker from 4.1.3 to 4.1.4.
+
+  ---
+  updated-dependencies:
+  - dependency-name: ghcr.io/devcontainers/features/docker-in-docker
+    dependency-version: 4.1.4
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
 * Bump com.fasterxml.jackson.datatype:jackson-datatype-jdk8. [dependabot[bot]]
 
   Bumps com.fasterxml.jackson.datatype:jackson-datatype-jdk8 from 2.21.9 to 2.23.0.
