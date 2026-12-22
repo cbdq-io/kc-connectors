@@ -5,6 +5,18 @@
 
 ### Build
 
+* Bump com.fasterxml.jackson.datatype:jackson-datatype-jdk8. [dependabot[bot]]
+
+  Bumps com.fasterxml.jackson.datatype:jackson-datatype-jdk8 from 2.23.0 to 2.23.1.
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.fasterxml.jackson.datatype:jackson-datatype-jdk8
+    dependency-version: 2.23.1
+    dependency-type: direct:development
+    update-type: version-update:semver-patch
+  ...
+
 * Bump com.fasterxml.jackson.core:jackson-databind. [dependabot[bot]]
 
   Bumps [com.fasterxml.jackson.core:jackson-databind](https://github.com/FasterXML/jackson-databind) from 2.23.0 to 2.23.1.
