@@ -41,21 +41,77 @@ vulnerabilities:
 
   - id: CVE-2026-102554
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
-  - id: CVE-2026-113351
+  - id: CVE-2026-107494
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
-  - id: CVE-2026-115506
+  - id: CVE-2026-107496
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
-  - id: CVE-2026-117610
+  - id: CVE-2026-116566
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
-  - id: CVE-2026-118370
+  - id: CVE-2026-119371
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119372
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119373
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119375
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119376
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119378
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119379
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119586
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-119591
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-121482
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-124709
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-124851
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-128241
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-136270
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-137067
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-137068
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-137072
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-137073
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-137992
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-146838
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-154739
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-154740
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-154741
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-154742
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-19032
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-35190
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-59171
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-68497
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-82049
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-83557
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-84243
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-84786
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-86469
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-89407
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
@@ -64,4 +120,22 @@ vulnerabilities:
   - id: CVE-2026-91776
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
   - id: CVE-2026-91777
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-95690
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-95691
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-95692
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97044
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97047
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97048
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97049
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97050
+    statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
+  - id: CVE-2026-97053
     statement: present in upstream image confluentinc/cp-kafka-connect:8.4.1
