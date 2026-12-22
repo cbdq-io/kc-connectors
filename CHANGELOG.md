@@ -5,6 +5,20 @@
 
 ### Build
 
+* Bump com.azure:azure-messaging-servicebus. [dependabot[bot]]
+
+  Bumps [com.azure:azure-messaging-servicebus](https://github.com/Azure/azure-sdk-for-java) from 7.19.1 to 7.19.2.
+  - [Release notes](https://github.com/Azure/azure-sdk-for-java/releases)
+  - [Commits](https://github.com/Azure/azure-sdk-for-java/compare/com.azure+azure-messaging-servicebus_7.19.1...com.azure+azure-messaging-servicebus_7.19.2)
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.azure:azure-messaging-servicebus
+    dependency-version: 7.19.2
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
 * Bump github/codeql-action/upload-sarif. [dependabot[bot]]
 
   Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.6 to 4.39.7.
