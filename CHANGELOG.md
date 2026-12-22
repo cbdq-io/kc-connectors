@@ -1,6 +1,26 @@
 # Changelog
 
 
+## Unreleased
+
+### Build
+
+* Bump github/codeql-action/upload-sarif. [dependabot[bot]]
+
+  Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.6 to 4.39.7.
+  - [Release notes](https://github.com/github/codeql-action/releases)
+  - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+  - [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+
+  ---
+  updated-dependencies:
+  - dependency-name: github/codeql-action/upload-sarif
+    dependency-version: 4.39.7
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
+
 ## 1.1.0 (2026-12-15)
 
 ### Features
