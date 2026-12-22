@@ -5,6 +5,19 @@
 
 ### Build
 
+* Bump com.fasterxml.jackson.core:jackson-databind. [dependabot[bot]]
+
+  Bumps [com.fasterxml.jackson.core:jackson-databind](https://github.com/FasterXML/jackson-databind) from 2.23.0 to 2.23.1.
+  - [Commits](https://github.com/FasterXML/jackson-databind/compare/jackson-databind-2.23.0...jackson-databind-2.23.1)
+
+  ---
+  updated-dependencies:
+  - dependency-name: com.fasterxml.jackson.core:jackson-databind
+    dependency-version: 2.23.1
+    dependency-type: direct:production
+    update-type: version-update:semver-patch
+  ...
+
 * Bump com.azure:azure-messaging-servicebus. [dependabot[bot]]
 
   Bumps [com.azure:azure-messaging-servicebus](https://github.com/Azure/azure-sdk-for-java) from 7.19.1 to 7.19.2.
